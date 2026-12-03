@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxe Glow Salon — AI Voice & Chat Receptionist Demo</title>
+  <style>
+    :root {
+      --bg: #fdfaf7;
+      --surface: #ffffff;
+      --text: #1f1a17;
+      --muted: #6b5e55;
+      --accent: #b86b52;
+      --accent-dark: #94513b;
+      --border: #eadfd7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #2b211c 0%, #4a352b 100%);
+      color: #fff;
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    header p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #e9ddd5;
+      font-size: 16px;
+    }
+    main {
+      max-width: 960px;
+      margin: 36px auto 80px;
+      padding: 0 20px;
+      display: grid;
+      gap: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(31, 26, 23, 0.04);
+    }
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      color: var(--accent-dark);
+    }
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+    }
+    .service-row:last-child { border-bottom: none; }
+    .price { font-weight: 600; color: var(--text); }
+    .hours-list { list-style: none; font-size: 15px; color: var(--muted); }
+    .hours-list li { margin-bottom: 8px; }
+    .cta-box {
+      background: #fff5ef;
+      border: 1px solid #f0d4c5;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .cta-box h3 { font-size: 20px; margin-bottom: 8px; }
+    .cta-box p { color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">24/7 AI Receptionist Live Demo</div>
+    <h1>Luxe Glow Salon</h1>
+    <p>Test our virtual receptionist <strong>Sophia</strong> using either <strong>Voice Call</strong> or <strong>Text Chat</strong> via the widget in the bottom-right corner.</p>
+  </header>
+
+  <main>
+    <div class="cta-box">
+      <h3>Try Calling or Chatting with Sophia</h3>
+      <p>Click the floating button at the bottom-right to ask about prices, salon hours, or book an appointment.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Services &amp; Pricing</h2>
+        <div class="service-row"><span>Haircut &amp; Blowout (45 mins)</span><span class="price">$65</span></div>
+        <div class="service-row"><span>Balayage / Full Color (2.5 hrs)</span><span class="price">From $180</span></div>
+        <div class="service-row"><span>Keratin Treatment</span><span class="price">$220</span></div>
+        <div class="service-row"><span>Gel Manicure</span><span class="price">$45</span></div>
+        <div class="service-row"><span>Bridal Makeup Trial</span><span class="price">$120</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Hours &amp; Policies</h2>
+        <ul class="hours-list">
+          <li><strong>Tuesday – Sunday:</strong> 9:00 AM – 7:00 PM</li>
+          <li><strong>Monday:</strong> Closed</li>
+          <li><strong>Cancellation Policy:</strong> 24-hour notice required</li>
+          <li><strong>Custom Quotes:</strong> Senior stylist callback for bridal &amp; custom color</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Vapi Hybrid Widget (Supports BOTH Voice Call & Text Chat) -->
+  <!-- Replace 167b6be3-d72a-4c5e-98ab-a4d1b481b335 and 3a089389-a8bf-475a-80e0-92120515936d below -->
+  <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
+  <vapi-widget
+    public-key="167b6be3-d72a-4c5e-98ab-a4d1b481b335"
+    assistant-id="3a089389-a8bf-475a-80e0-92120515936d"
+    mode="voice"
+    theme="light"
+    position="bottom-right"
+    size="full"
+    title="Sophia — Luxe Glow Salon"
+    cta-title="Call or Chat with Sophia"
+    cta-subtitle="Book an appointment 24/7"
+    chat-placeholder="Type your message or start a voice call..."
+  ></vapi-widget>
+
+</body>
+</html>
